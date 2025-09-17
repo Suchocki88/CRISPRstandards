@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRISPR Stem Cell Engineering - Standards Alignment</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid #667eea;
+        }
+        
+        .header h1 {
+            color: #667eea;
+            margin-bottom: 10px;
+            font-size: 2.2em;
+        }
+        
+        .header p {
+            color: #666;
+            font-size: 1.1em;
+            margin: 5px 0;
+        }
+        
+        .standards-section {
+            margin: 25px 0;
+        }
+        
+        .state-selector {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f8f9ff;
+            border-radius: 8px;
+            border-left: 4px solid #667eea;
+        }
+        
+        .state-selector label {
+            font-weight: bold;
+            color: #667eea;
+            display: block;
+            margin-bottom: 8px;
+        }
+        
+        .state-selector select {
+            width: 100%;
+            padding: 10px;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+            background: white;
+        }
+        
+        .standard-item {
+            background: #f9f9f9;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+            margin: 10px 0;
+            display: none;
+        }
+        
+        .standard-item.active {
+            display: block;
+            animation: fadeIn 0.3s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .standard-code {
+            font-weight: bold;
+            color: #667eea;
+            font-size: 1.1em;
+            margin-bottom: 8px;
+        }
+        
+        .standard-description {
+            color: #444;
+            margin-bottom: 12px;
+            font-style: italic;
+        }
+        
+        .alignment-details {
+            background: #e8f0fe;
+            padding: 12px;
+            border-radius: 5px;
+            border-left: 4px solid #4285f4;
+        }
+        
+        .alignment-details h4 {
+            color: #1a73e8;
+            margin: 0 0 8px 0;
+        }
+        
+        .alignment-details ul {
+            margin: 8px 0;
+            padding-left: 20px;
+        }
+        
+        .alignment-details li {
+            margin: 4px 0;
+        }
+        
+        .activity-overview {
+            background: #fff3e0;
+            padding: 20px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border-left: 4px solid #ff9800;
+        }
+        
+        .activity-overview h3 {
+            color: #e65100;
+            margin-top: 0;
+        }
+        
+        .no-standards {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-style: italic;
+        }
+        
+        .footer {
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #eee;
+            text-align: center;
+            color: #666;
+            font-size: 0.9em;
+        }
+        
+        .dna-helix {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 30px;
+            height: 30px;
+            opacity: 0.7;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="dna-helix">🧬</div>
+            <h1>CRISPR Stem Cell Engineering</h1>
+            <p><strong>Activity Type:</strong> Hands-on Engineering Design Challenge</p>
+            <p><strong>Duration:</strong> 45 minutes</p>
+            <p><strong>Grade Level:</strong> 9th Grade Biology</p>
+        </div>
+
+        <div class="activity-overview">
+            <h3>Activity Overview</h3>
+            <p>Students use physical manipulatives to model CRISPR-Cas9 gene editing and engineer stem cell solutions for real medical conditions. This activity demonstrates biomimicry by showing how scientists adapted bacterial immune systems for human medicine. Teams hunt for PAM sequences, design guide RNAs, and address safety/ethical concerns while applying the engineering design process to biotechnology challenges.</p>
+            
+            <p><strong>Key Components:</strong></p>
+            <ul>
+                <li>Biomimicry connection: CRISPR copies bacterial defense against viral infections</li>
+                <li>PAM sequence hunting in authentic DNA sequences (some with multiple PAMs for safety discussion)</li>
+                <li>Student-designed guide RNAs using proper RNA nucleotides (uracil instead of thymine)</li>
+                <li>Physical CRISPR cutting and regulatory sequence insertion</li>
+                <li>Stem cell programming and medical delivery system design</li>
+                <li>Safety analysis including off-target effects and ethical considerations</li>
+            </ul>
+        </div>
+
+        <div class="state-selector">
+            <label for="state-select">Select Your State Standards:</label>
+            <select id="state-select" onchange="showStandards()">
+                <option value="">Choose a state...</option>
+                <option value="mississippi">Mississippi</option>
+                <option value="alabama">Alabama</option>
+                <option value="california">California (NGSS)</option>
+                <option value="florida">Florida</option>
+                <option value="georgia">Georgia</option>
+                <option value="louisiana">Louisiana</option>
+                <option value="north-carolina">North Carolina</option>
+                <option value="south-carolina">South Carolina</option>
+                <option value="tennessee">Tennessee</option>
+                <option value="texas">Texas (TEKS)</option>
+                <option value="virginia">Virginia</option>
+                <option value="ngss">Next Generation Science Standards (NGSS)</option>
+                <option value="ap-bio">AP Biology</option>
+                <option value="common-core">Common Core (Cross-curricular)</option>
+            </select>
+        </div>
+
+        <div class="standards-section">
+            <!-- Mississippi Standards -->
+            <div class="standard-item" id="mississippi">
+                <div class="standard-code">Mississippi Standard 1E.4</div>
+                <div class="standard-description">Enrichment: Use an engineering design process to investigate the role of stem cells in regeneration and asexual reproduction, then develop applications of stem cell research to solve human medical conditions.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Engineering Design Process:</strong> Students systematically define problems, research natural examples, develop solutions, and communicate results</li>
+                        <li><strong>Stem Cell Investigation:</strong> Physical modeling of stem cell programming and differentiation using CRISPR technology</li>
+                        <li><strong>Regeneration Study:</strong> Understanding how engineered stem cells can replace damaged tissues in medical conditions</li>
+                        <li><strong>Medical Applications:</strong> Teams design realistic CRISPR-based treatments for specific conditions (diabetes, heart disease, etc.)</li>
+                        <li><strong>Asexual Reproduction Connection:</strong> CRISPR technology derived from bacterial defense systems that reproduce asexually</li>
+                    </ul>
+                </div>
+                
+                <div class="standard-code">Mississippi Standard 5.9</div>
+                <div class="standard-description">Enrichment: Use an engineering design process to investigate and model current technological uses of biomimicry to address solutions to real-world problems.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Biomimicry Investigation:</strong> Students learn how CRISPR copies bacterial immune systems that defend against viruses</li>
+                        <li><strong>Engineering Design Process:</strong> Applied to adapt natural bacterial mechanisms for human medical applications</li>
+                        <li><strong>Current Technology:</strong> CRISPR-Cas9 represents cutting-edge biomimicry technology currently in clinical trials</li>
+                        <li><strong>Real-World Problem Solving:</strong> Addressing medical conditions like diabetes, heart disease, and neurological disorders</li>
+                        <li><strong>Technology Modeling:</strong> Physical manipulation of CRISPR components demonstrates how natural systems inspire human innovation</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Alabama Standards -->
+            <div class="standard-item" id="alabama">
+                <div class="standard-code">Alabama Bio.15</div>
+                <div class="standard-description">Analyze the role of DNA and RNA in protein synthesis and gene expression, including transcription and translation.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Gene Expression:</strong> Students model how CRISPR activates specific genes in stem cells</li>
+                        <li><strong>RNA Function:</strong> Guide RNA strips demonstrate RNA's role in targeting specific DNA sequences</li>
+                        <li><strong>Protein Synthesis Connection:</strong> Gene activation leads to production of cell-type-specific proteins</li>
+                    </ul>
+                </div>
+                
+                <div class="standard-code">Alabama Bio.16</div>
+                <div class="standard-description">Use models to predict how genetic changes in DNA sequences affect protein structure and function.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Genetic Changes:</strong> Students model how CRISPR insertions affect gene function</li>
+                        <li><strong>Protein Function:</strong> Different cell types produce different proteins (insulin, dopamine, etc.)</li>
+                        <li><strong>Predictive Modeling:</strong> Students predict cell behavior after genetic programming</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- California NGSS Standards -->
+            <div class="standard-item" id="california">
+                <div class="standard-code">HS-LS1-1</div>
+                <div class="standard-description">Construct an explanation based on evidence for how the structure of DNA determines the structure of proteins which carry out the essential functions of life through systems of specialized cells.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>DNA-Protein Connection:</strong> Students trace from target genes to specialized cell functions</li>
+                        <li><strong>Evidence-Based Explanations:</strong> Teams justify their CRISPR designs with molecular evidence</li>
+                        <li><strong>Specialized Cells:</strong> Activity focuses on programming stem cells into specialized types</li>
+                    </ul>
+                </div>
+                
+                <div class="standard-code">HS-ETS1-2</div>
+                <div class="standard-description">Design solutions to complex real-world problems by breaking them down into smaller, more manageable problems that can be solved through engineering.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Complex Problem Solving:</strong> Medical conditions broken into cellular, delivery, and safety challenges</li>
+                        <li><strong>Engineering Solutions:</strong> Students design and test biotechnology applications</li>
+                        <li><strong>Real-World Problems:</strong> Authentic medical conditions affecting real patients</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Florida Standards -->
+            <div class="standard-item" id="florida">
+                <div class="standard-code">SC.912.L.16.8</div>
+                <div class="standard-description">Explain the relationship between mutation, cell cycle, and uncontrolled cell growth potentially resulting in cancer.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Controlled vs. Uncontrolled Growth:</strong> Students address safety concerns about stem cell growth</li>
+                        <li><strong>Genetic Control:</strong> CRISPR activity demonstrates precise genetic control mechanisms</li>
+                        <li><strong>Cell Cycle Regulation:</strong> Discussion of how to prevent uncontrolled stem cell division</li>
+                    </ul>
+                </div>
+                
+                <div class="standard-code">SC.912.N.4.2</div>
+                <div class="standard-description">Weigh the merits of alternative strategies for solving a specific societal problem by comparing a number of different costs and benefits.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Alternative Strategies:</strong> Teams evaluate multiple treatment approaches</li>
+                        <li><strong>Cost-Benefit Analysis:</strong> Students consider safety, effectiveness, and accessibility</li>
+                        <li><strong>Societal Problems:</strong> Medical conditions with significant social impact</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Georgia Standards -->
+            <div class="standard-item" id="georgia">
+                <div class="standard-code">SB4.d</div>
+                <div class="standard-description">Explain the role of DNA in storing and transmitting cellular information.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>DNA Information Storage:</strong> Target sequences contain specific cellular programming information</li>
+                        <li><strong>Information Transmission:</strong> CRISPR mechanism demonstrates how genetic information is accessed and modified</li>
+                        <li><strong>Cellular Information:</strong> Students model how DNA codes for cell-type-specific functions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Louisiana Standards -->
+            <div class="standard-item" id="louisiana">
+                <div class="standard-code">HS-LS1-1</div>
+                <div class="standard-description">Construct an explanation based on evidence for how the structure of DNA determines the structure of proteins which carry out the essential functions of life through systems of specialized cells.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>DNA Structure-Function:</strong> Guide RNA sequences must match target DNA precisely</li>
+                        <li><strong>Protein Function:</strong> Gene activation leads to production of specialized proteins</li>
+                        <li><strong>Specialized Cell Systems:</strong> Students create different cell types for different organ systems</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- North Carolina Standards -->
+            <div class="standard-item" id="north-carolina">
+                <div class="standard-code">Bio.3.3.2</div>
+                <div class="standard-description">Summarize how the components and processes of the cell cycle are regulated.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Cell Cycle Regulation:</strong> Students consider how to control stem cell division and differentiation</li>
+                        <li><strong>Regulatory Mechanisms:</strong> CRISPR represents a tool for precise cellular regulation</li>
+                        <li><strong>Safety Considerations:</strong> Teams address potential problems with uncontrolled cell growth</li>
+                    </ul>
+                </div>
+                
+                <div class="standard-code">Bio.3.5.1</div>
+                <div class="standard-description">Explain how instructions in DNA lead to cell differentiation and result in cells specialized to perform specific functions in multicellular organisms.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>DNA Instructions:</strong> Students model how genetic instructions program cell fate</li>
+                        <li><strong>Cell Differentiation:</strong> Core focus on transforming stem cells into specialized types</li>
+                        <li><strong>Specialized Functions:</strong> Each target cell type has specific biological functions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- South Carolina Standards -->
+            <div class="standard-item" id="south-carolina">
+                <div class="standard-code">B-LS1-1</div>
+                <div class="standard-description">Construct an explanation based on evidence for how the structure of DNA determines the structure of proteins which carry out the essential functions of life through systems of specialized cells.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Evidence-Based Construction:</strong> Students use molecular evidence to design CRISPR systems</li>
+                        <li><strong>DNA-Protein Relationships:</strong> Target genes code for proteins specific to each cell type</li>
+                        <li><strong>Specialized Cell Systems:</strong> Medical applications require cells specialized for specific organs</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Tennessee Standards -->
+            <div class="standard-item" id="tennessee">
+                <div class="standard-code">BIO1.LS1.1</div>
+                <div class="standard-description">Develop and use models to explain how genetic instructions for proteins determine the structure and function of cells.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Model Development:</strong> Physical manipulatives model genetic instruction systems</li>
+                        <li><strong>Genetic Instructions:</strong> CRISPR system demonstrates how genetic information is accessed</li>
+                        <li><strong>Structure-Function Relationships:</strong> Different proteins create different cell types and functions</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Texas TEKS -->
+            <div class="standard-item" id="texas">
+                <div class="standard-code">Bio.5(A)</div>
+                <div class="standard-description">Describe the stages of the cell cycle, including deoxyribonucleic acid (DNA) replication and mitosis, and the importance of the cell cycle to the growth of organisms.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Cell Growth Regulation:</strong> Students consider how to control stem cell division</li>
+                        <li><strong>DNA Replication Context:</strong> CRISPR modifications must be maintained through cell division</li>
+                        <li><strong>Organism Growth:</strong> Stem cell therapy aims to restore healthy tissue growth</li>
+                    </ul>
+                </div>
+                
+                <div class="standard-code">Bio.6(E)</div>
+                <div class="standard-description">Identify and illustrate changes in DNA and evaluate the significance of these changes.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>DNA Changes:</strong> Students model CRISPR-induced genetic modifications</li>
+                        <li><strong>Significance Evaluation:</strong> Teams assess potential benefits and risks of genetic changes</li>
+                        <li><strong>Illustration:</strong> Physical models illustrate molecular changes clearly</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Virginia Standards -->
+            <div class="standard-item" id="virginia">
+                <div class="standard-code">BIO.5.a</div>
+                <div class="standard-description">Model the molecular structure of DNA and RNA.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>DNA Modeling:</strong> Target sequences and guide RNAs model DNA structure</li>
+                        <li><strong>RNA Modeling:</strong> Guide RNA strips represent RNA structure and function</li>
+                        <li><strong>Molecular Interactions:</strong> Students model DNA-RNA binding through base pairing</li>
+                    </ul>
+                </div>
+                
+                <div class="standard-code">BIO.5.c</div>
+                <div class="standard-description">Describe the role of DNA in protein synthesis.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Gene Expression:</strong> CRISPR activation leads to protein production</li>
+                        <li><strong>Specific Proteins:</strong> Each cell type produces characteristic proteins (insulin, dopamine, etc.)</li>
+                        <li><strong>Regulatory Role:</strong> Students see how DNA regulation controls protein synthesis</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- NGSS Standards -->
+            <div class="standard-item" id="ngss">
+                <div class="standard-code">HS-LS1-1</div>
+                <div class="standard-description">Construct an explanation based on evidence for how the structure of DNA determines the structure of proteins which carry out the essential functions of life through systems of specialized cells.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Evidence-Based Explanations:</strong> Students justify CRISPR designs with molecular evidence</li>
+                        <li><strong>DNA-Protein Connections:</strong> Target genes produce specific proteins for each cell type</li>
+                        <li><strong>Specialized Cell Systems:</strong> Medical applications require organ-specific cell types</li>
+                    </ul>
+                </div>
+                
+                <div class="standard-code">HS-ETS1-2</div>
+                <div class="standard-description">Design solutions to complex real-world problems by breaking them down into smaller, more manageable problems that can be solved through engineering.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Complex Problem Decomposition:</strong> Medical challenges broken into cellular, delivery, and safety components</li>
+                        <li><strong>Engineering Solutions:</strong> Systematic design process for biotechnology applications</li>
+                        <li><strong>Real-World Problems:</strong> Authentic medical conditions with significant social impact</li>
+                    </ul>
+                </div>
+                
+                <div class="standard-code">HS-ETS1-3</div>
+                <div class="standard-description">Evaluate a solution to a complex real-world problem based on prioritized criteria and trade-offs that account for a range of constraints.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Solution Evaluation:</strong> Teams assess effectiveness, safety, and feasibility</li>
+                        <li><strong>Prioritized Criteria:</strong> Students balance multiple competing factors</li>
+                        <li><strong>Trade-offs and Constraints:</strong> Consider cost, time, technology limitations, and ethical concerns</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- AP Biology -->
+            <div class="standard-item" id="ap-bio">
+                <div class="standard-code">Learning Objective 3.1</div>
+                <div class="standard-description">The student is able to construct scientific explanations that use the structures and mechanisms of DNA and RNA to support the claim that DNA and, in some cases, that RNA are the primary sources of heritable information.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Scientific Explanations:</strong> Students explain CRISPR mechanism using molecular structures</li>
+                        <li><strong>DNA Structures:</strong> Target sequences and guide RNAs demonstrate DNA structure importance</li>
+                        <li><strong>RNA Mechanisms:</strong> Guide RNA function illustrates RNA's role in genetic regulation</li>
+                    </ul>
+                </div>
+                
+                <div class="standard-code">Learning Objective 3.5</div>
+                <div class="standard-description">The student is able to justify the claim that humans can manipulate heritable information by identifying at least two commonly used technologies.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Heritable Information Manipulation:</strong> CRISPR demonstrates precise genetic modification</li>
+                        <li><strong>Technology Identification:</strong> CRISPR-Cas9 and stem cell programming technologies</li>
+                        <li><strong>Justification:</strong> Students provide evidence for effectiveness and limitations</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Common Core Cross-curricular -->
+            <div class="standard-item" id="common-core">
+                <div class="standard-code">CCSS.ELA-LITERACY.WHST.9-10.1</div>
+                <div class="standard-description">Write arguments to support claims in an analysis of substantive topics or texts, using valid reasoning and relevant and sufficient evidence.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Argumentative Writing:</strong> Students justify their CRISPR treatment proposals</li>
+                        <li><strong>Evidence-Based Claims:</strong> Scientific evidence supports design decisions</li>
+                        <li><strong>Substantive Topics:</strong> Medical ethics and biotechnology applications</li>
+                    </ul>
+                </div>
+                
+                <div class="standard-code">CCSS.ELA-LITERACY.SL.9-10.4</div>
+                <div class="standard-description">Present information, findings, and supporting evidence clearly, concisely, and logically such that listeners can follow the line of reasoning.</div>
+                <div class="alignment-details">
+                    <h4>How This Activity Aligns:</h4>
+                    <ul>
+                        <li><strong>Information Presentation:</strong> Teams present their engineering solutions</li>
+                        <li><strong>Supporting Evidence:</strong> Scientific reasoning supports design choices</li>
+                        <li><strong>Logical Organization:</strong> Systematic presentation of engineering design process</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="no-standards" id="no-selection">
+                <p>Please select a state to view relevant standards alignments.</p>
+                <p>This activity is designed to be adaptable to multiple state standards while maintaining scientific accuracy and engaging hands-on learning.</p>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p><em>Standards alignments are designed to be comprehensive while remaining faithful to the hands-on, engineering-focused nature of this CRISPR stem cell activity.</em></p>
+        </div>
+    </div>
+
+    <script>
+        function showStandards() {
+            const select = document.getElementById('state-select');
+            const selectedValue = select.value;
+            
+            // Hide all standard items
+            const items = document.querySelectorAll('.standard-item');
+            items.forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            // Hide no-selection message
+            document.getElementById('no-selection').style.display = 'none';
+            
+            if (selectedValue === '') {
+                // Show no-selection message if nothing selected
+                document.getElementById('no-selection').style.display = 'block';
+            } else {
+                // Show selected state standards
+                const selectedItem = document.getElementById(selectedValue);
+                if (selectedItem) {
+                    selectedItem.classList.add('active');
+                }
+            }
+        }
+
+        // Initialize the page
+        document.addEventListener('DOMContentLoaded', function() {
+            showStandards();
+        });
+    </script>
+</body>
+</html>
